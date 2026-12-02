@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: hsl(42, 33%, 97%);       /* ivory document */
+    --foreground: hsl(222, 44%, 14%);      /* deep navy ink */
+    --primary: hsl(222, 52%, 24%);         /* navy */
+    --primary-foreground: hsl(42, 33%, 97%);
+    --seal: hsl(4, 58%, 42%);              /* sealing-wax red */
+    --muted-foreground: hsl(222, 12%, 42%);
+    --border: hsl(222, 20%, 84%);
+    --card: hsl(42, 30%, 93%);
+    --rule-color: hsla(222, 20%, 84%, 0.5);
+    --margin-red: hsla(4, 58%, 42%, 0.35);
+  }
+
+  .dark {
+    --background: hsl(222, 35%, 11%);      /* deep midnight document */
+    --foreground: hsl(42, 25%, 92%);       /* parchment ink */
+    --primary: hsl(42, 33%, 95%);          /* light ivory button */
+    --primary-foreground: hsl(222, 44%, 14%);
+    --seal: hsl(4, 75%, 58%);              /* vibrant wax red */
+    --muted-foreground: hsl(222, 16%, 68%);
+    --border: hsl(222, 20%, 25%);
+    --card: hsl(222, 30%, 15%);
+    --rule-color: hsla(222, 20%, 25%, 0.4);
+    --margin-red: hsla(4, 75%, 58%, 0.4);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    font-size: 16.5px;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: 'Libre Caslon Text', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* Document Ruled Lines Effect */
+.document-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    var(--rule-color) 31px 32px
+  );
+}
+
+/* Red Margin Line on desktop */
+.margin-line {
+  position: relative;
+}
+@media (min-width: 768px) {
+  .margin-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 64px;
+    width: 1px;
+    background-color: var(--margin-red);
+    pointer-events: none;
+    z-index: 20;
+  }
+}
+
+/* Rotating Seal Animation */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spinSlow 40s linear infinite;
+  transform-origin: center;
+}
+
+/* Native Details rotation */
+details[open] summary .plus-icon {
+  transform: rotate(45deg);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
